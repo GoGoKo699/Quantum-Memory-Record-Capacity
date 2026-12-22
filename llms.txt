@@ -1,0 +1,26 @@
+# Quantum memory with a delayed measurement record
+
+> Independent, immediately flagged erasures supply pure refills. Intervening Z measurements leave projected wires in the array. Their outcomes are withheld from circuit selection. A private recorder sends one bounded message at readout.
+
+## What can be stored?
+
+- [Result and examples](README.md) gives the long-storage capacity and the two-round specialization.
+- [Model](science/model.md) fixes the operational assumptions, full-register fidelity and order of limits.
+- [Science map](science/README.md) separates the proof dependencies.
+
+## Why do the limits match?
+
+- [Entropy bounds](science/converse.md) compares the full history with masks alone. Do not charge missing outcomes to both sides of the loss cut.
+- [Binary decoder](science/construction.md) tracks physical bit flips through losses and re-encoding. A fresh measured bit replaces the old shift on that mixed output.
+- [Long storage](science/rates.md) treats growing subexponential durations with a uniform failure bound.
+- [Fixed duration](science/finite.md) gives the scalar test at each fixed number of rounds.
+- [Attaining schedule](science/schedule.md) explains the public subspace of possible shifts, the private actual shift, and the changing allocation of measurements.
+
+## How can I learn or reproduce this?
+
+- [Textbook bridge](learning/bridge.md) works through one outcome and two possible next losses.
+- [Learning guide](learning/README.md) and [milestones](learning/milestones.md) organize the prerequisites.
+- [Verification](verification/README.md) gives the exact tests, calculator inputs, outputs and limits.
+- [Related work](references/README.md) and [bibliography](references/works.bib) distinguish the ingredients from the modeled storage task.
+
+Keep the raw outcome entropy, the size of a running record and the final message alphabet separate. No claim covers delayed loss locations, free resets, noisy gates or indefinite storage at fixed width.
