@@ -19,7 +19,7 @@ Keep the array, independent losses and full-register test of the [storage model]
 
 Start with $`k`$ unknown qubits and $`n-k`$ zeros. All $`n`$ sites face independent loss probability $`0\lt p\lt 1/2`$ afresh each round. Between losses only array unitaries are allowed. There is no protected quantum register, measurement, occupied-site reset or discard. Classical computation and fixed tables are free. The final decoder reads out the logical register. Require vanishing entanglement infidelity on all trials combined as $`n,T\to\infty`$ with $`\log T=o(n)`$. Rates are limiting rates, allowing rounding and arbitrarily small slack. All logarithms are base two.
 
-[Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory) treats a record as a partition of future events. Here each cell gives a posterior law on an entire mask. The [three-label example](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#three-labels-on-eight-sites) shows why a label need not name a fixed-size reserve. The single-survivor concurrence law there uses a different physical interface and score.
+[Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory) treats a record as a partition of future events. Here each cell gives a posterior law on an entire mask. The [three-label example](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md#three-labels-on-eight-sites) shows why a label need not name a fixed-size reserve. The single-survivor concurrence law there uses a different physical interface and score.
 
 ## The storage curve
 
@@ -112,7 +112,7 @@ At a fixed time condition on the available classical history $`L`$, including pa
 \end{aligned}
 ```
 
-The first inequality uses $`I(R;F\setminus E)\le\delta_F`$. For the second, $`C_E`$ is the disjoint union of $`D`$ and $`F\setminus E`$, so $`S(F\setminus E)\ge S(C_E)-|D|`$. The [two-label obstruction](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#why-two-labels-fail) uses the exact disjoint case.
+The first inequality uses $`I(R;F\setminus E)\le\delta_F`$. For the second, $`C_E`$ is the disjoint union of $`D`$ and $`F\setminus E`$, so $`S(F\setminus E)\ge S(C_E)-|D|`$. The [two-label obstruction](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md#why-two-labels-fail) uses the exact disjoint case.
 
 ## Accounting for lost entropy
 
@@ -175,7 +175,7 @@ These two entropy bounds hold for any sequential coupling preserving each condit
 
 ## The price of a label
 
-For the minimal overlap above, use [the bitwise inequality (5)](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#the-bitwise-inequality). With $`D_a`$ the binary relative entropy from parameter $`a`$, set
+For the minimal overlap above, use [the bitwise inequality (5)](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md#the-bitwise-inequality). With $`D_a`$ the binary relative entropy from parameter $`a`$, set
 
 ```math
 \gamma=\log\frac{b(1-b)}{a(1-a)},\qquad
@@ -190,7 +190,7 @@ D_a(q)+D_a(r)\ge\gamma(qx+ry)-2\tau W .
 
 It follows by checking the four vertices in $`x,y`$. At the all-one vertex the slack is $`D_b(q)+D_b(r)`$. In the lower triangle $`q+r\le1`$ the mixed vertices have gap at least $`-\log(1-(b-a)^2)`$. In the upper triangle the all-one vertex maximizes the right side. This also locates the equality cases used below.
 
-The preview removes at most $`nB`$ bits from the independent mask entropy. The classical chain rule gives the remaining entropy per site as $`\mathbb E h(q)`$. Averaging (5) and using (3) and (4) gives the [preview bound (6)](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#the-preview-rate),
+The preview removes at most $`nB`$ bits from the independent mask entropy. The classical chain rule gives the remaining entropy per site as $`\mathbb E h(q)`$. Averaging (5) and using (3) and (4) gives the [preview bound (6)](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md#the-preview-rate),
 
 ```math
 \begin{aligned}

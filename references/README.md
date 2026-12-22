@@ -4,7 +4,7 @@ The [model](../science/model.md) separates three kinds of information. Locations
 
 ## A forecast before encoding
 
-[Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md) supplies the forecast partition, the eight-site theorem and the bitwise information inequality. Its separate one-survivor model prices a retained record by concurrence. The [reusable array](../science/preview.md) instead needs entanglement fidelity of an entire register and a reversible way to supply the next code's clean inputs.
+[Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md) supplies the forecast partition, the eight-site theorem and the bitwise information inequality. Its separate one-survivor model prices a retained record by concurrence. The [reusable array](../science/preview.md) instead needs entanglement fidelity of an entire register and a reversible way to supply the next code's clean inputs.
 
 [Correlated Erasure Capacity](https://github.com/GoGoKo699/Correlated-Erasure-Capacity/blob/80e01317d45c7bb7538228cab5504939a157ad84/science/model.md) uses a coupling of two masks to bound their common survivors for quantum communication. Carrying the entropy of previous losses into that comparison lets us price a forecast over many rounds. The argument also builds on the entropy method behind [quantum Singleton bounds](https://arxiv.org/abs/2202.02184).
 

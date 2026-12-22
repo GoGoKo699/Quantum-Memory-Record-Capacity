@@ -11,7 +11,7 @@ h(1/4)-\tfrac34 h(1/6)-\tfrac14
 =0.0737613082\ldots
 ```
 
-bits per site **each round**, where $`h`$ is binary entropy. The preview selects a placement before encoding. The full mask arrives after loss. Our sister project [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory) proves the [three-label optimum for eight sites](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#three-labels-on-eight-sites) and the inequality that prices a forecast. This project proves the full [storage curve](science/preview.md#the-storage-curve), including [what optimal previews must reveal](science/preview.md#what-an-optimal-preview-reveals).
+bits per site **each round**, where $`h`$ is binary entropy. The preview selects a placement before encoding. The full mask arrives after loss. Our sister project [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory) proves the [three-label optimum for eight sites](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md#three-labels-on-eight-sites) and the inequality that prices a forecast. This project proves the full [storage curve](science/preview.md#the-storage-curve), including [what optimal previews must reveal](science/preview.md#what-an-optimal-preview-reveals).
 
 ## The two budgets without a forecast
 

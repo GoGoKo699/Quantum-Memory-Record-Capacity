@@ -5,7 +5,7 @@
 ## How much advance warning is enough?
 
 - [Preview cost and rigidity](science/preview.md) replaces the measurement and final-message budgets with a forecast of each upcoming mask. The placement label arrives before encoding and the full mask arrives after loss.
-- [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md) proves the three-label result and the bitwise inequality translating conditional entropy bounds to a preview rate. Its single-survivor replay theorem concerns concurrence under a different interface.
+- [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md) proves the three-label result and the bitwise inequality translating conditional entropy bounds to a preview rate. Its single-survivor replay theorem concerns concurrence under a different interface.
 - [Preview calculator](verification/README.md#preview-cost) evaluates the cost and inverts the curve.
 
 ## What can be stored with a delayed record?
