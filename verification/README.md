@@ -1,6 +1,6 @@
 # Reproducing the calculations
 
-Run from the repository root with Python 3.10 or newer and assertions enabled. All three scripts are deterministic and use the standard library. No code search, quantum simulator or network access is required.
+Run from the repository root with Python 3.10 or newer and assertions enabled. The scripts are deterministic and use the standard library. No code search, quantum simulator or network access is required.
 
 ## Does recovery preserve entanglement?
 
