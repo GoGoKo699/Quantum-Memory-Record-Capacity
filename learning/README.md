@@ -4,11 +4,14 @@ Imagine storing halves of Bell pairs in an array. Every time a qubit disappears,
 
 The controller may measure a mixed qubit and reuse it immediately. A separate recorder keeps the result. The next circuit works for either value, and a short message tells the final decoder which logical bit flips to undo.
 
+An alternative gives the controller a short preview of the next loss pattern. The controller can then place mixed wires where losses are more likely. This version uses array unitaries and vacancy refills alone.
+
 ## Choose a starting point
 
 - **See a single bit at work.** The [textbook bridge](bridge.md) follows one random measurement through a second loss on four sites. The location of that loss decides whether the bit matters.
 - **Follow the whole argument.** The [30 milestones](milestones.md) connect erasure, entanglement and entropy to a matching upper bound and storage scheme.
-- **Go straight to the result.** Read the [model](../science/model.md), [converse](../science/converse.md), [construction](../science/construction.md) and [long-storage proof](../science/rates.md). For a prescribed duration, continue to the [exact rate](../science/finite.md) and [measurement schedule](../science/schedule.md).
+- **Move the information earlier.** The [24-site example](bridge.md#when-the-label-arrives-before-encoding) counts clean inputs after a loss. The [preview tradeoff](../science/preview.md) prices this placement for long storage.
+- **Go straight to the delayed-record result.** Read the [model](../science/model.md), [converse](../science/converse.md), [construction](../science/construction.md) and [long-storage proof](../science/rates.md). For a prescribed duration, continue to the [exact rate](../science/finite.md) and [measurement schedule](../science/schedule.md).
 - **Check a small instance.** The [verification guide](../verification/README.md) tests recovery of entanglement across repeated losses. The [references](../references/README.md) place the capacity question alongside prior work.
 
 ## An example at 10% loss

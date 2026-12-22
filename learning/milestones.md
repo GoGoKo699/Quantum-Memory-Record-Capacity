@@ -1,10 +1,10 @@
-# How a late record changes quantum memory capacity
+# How the timing of a record changes memory capacity
 
 [Learning guide](README.md) · [Textbook bridge and worked example](bridge.md) · [Storage model](../science/model.md)
 
-The first **11 milestones** connect one erased qubit to the information available after many rounds. The next **19** develop the two views of the record, the two ways to reuse the array, and the proof that their rates meet. This gives more space to the part that changes when the same physical sites must work again.
+The first **11 milestones** connect one erased qubit to the information available after many rounds. The next **19** follow the entropy of a repeatedly used array. They first price measurements and a late message, then ask how much a preview can save when vacancies are the only source of fresh zeros.
 
-Section numbers refer to [Wilde, arXiv:1106.1445v8](https://arxiv.org/pdf/1106.1445v8). Each milestone links to the project argument it helps explain. The dependencies give a reading order through the two proofs.
+Section numbers refer to [Wilde, arXiv:1106.1445v8](https://arxiv.org/pdf/1106.1445v8). Each milestone links to the project argument it helps explain. The dependencies give a reading order through the capacity arguments.
 
 ## Background and preliminaries
 
@@ -58,7 +58,7 @@ Uses M04, M07 · Wilde §11.9, Corollary 11.9.1
 
 ### M09 · What can one loss round preserve?
 
-With qubit loss probability $`p`$ below one half, the ordinary erasure channel has quantum capacity $`a=1-2p`$. This [benchmark](../references/README.md) sets the target for storage when the same array faces another round.
+With qubit loss probability $`p`$ below one half, the ordinary erasure channel has quantum capacity $`a=1-2p`$. This [benchmark](../references/README.md) applies when the encoder has no information about the upcoming losses.
 
 Uses M02, M05–M07 · Wilde §24.7.1, Proposition 24.7.1
 
@@ -70,7 +70,7 @@ Uses M02–M03 · Wilde §§3.3, 24.6
 
 ### M11 · What must fit between consecutive rounds?
 
-At each loss the memory gets the mask and pure refills. The next interval has limited measurements, the occupied sites have no free reset, and the decoder gets one bounded message at the end. Together these rules define the [repeated task](../science/model.md) and explain why a one-round code needs a reuse strategy.
+The controller learns every mask after loss and gets zeros only at vacancies. Track the extra information separately. The [delayed-record model](../science/model.md) allows measurements and one final message. The [preview model](../science/preview.md) supplies a label before each encoding and permits only array unitaries between losses.
 
 Uses M01–M10 · Wilde §§24.1, 24.7.1
 
@@ -130,62 +130,62 @@ Separate the logical label from the erased string and the remaining superpositio
 
 Uses M02, M19 · Wilde §§4.3, 24.6
 
-### M21 · Can a random bit fill a zero slot?
+### M21 · Can a measured wire fill a zero slot?
 
-Use each clean refill to make a plus state. Measure each mixed qubit and reuse its actual state in the encoder. The difference from a clean zero is an unknown bit flip. The [four-site example](bridge.md) follows its path through the next loss.
+Use a clean refill to make a plus state. Reuse a measured wire as a zero with an unknown bit flip. The [four-site example](bridge.md) shows how the next loss either removes the flip or lets it reach both logical qubits.
 
 Uses M03, M10, M20 · Wilde §§3.3–3.4
 
-### M22 · What happens if a flipped site is lost?
+### M22 · Which bits must reach the decoder?
 
-Restrict the pending shift to the survivors and propagate it through their decoder. Flips leave plus states unchanged. The new measured bits replace the old mixed-wire labels. The [shift recurrence](../science/construction.md) uses each outcome exactly once.
+Restrict the pending shift to survivors and propagate it through their decoder. The [recorder](../science/construction.md) updates the shift with each outcome once and reports just the last logical part. The [finite check](../verification/README.md) tests the resulting coherences branch by branch.
 
-Uses M10, M20–M21 · Wilde §§3.3, 4.3
+Uses M18, M20–M21 · Wilde §§4.3, 9.5
 
-### M23 · Which bits must reach the decoder?
+### M23 · Why can one code last for many rounds?
 
-The last survivor decoder separates logical flips from auxiliary flips. Sending just the logical part restores every good branch. The [recorder](../science/construction.md) can update a running physical shift with no influence on the gate schedule.
+Count nonzero witnesses to a failed projection and bound the tail of the loss count. The [fixed code](../science/construction.md) obtained by averaging has exponentially small failure per round. Summing over rounds still gives vanishing all-trial error for $`\log T=o(n)`$.
 
-Uses M18, M22 · Wilde §§4.6.8, 24.1
+Uses M02, M19–M20 · Wilde §§9.5, 24.6
 
-### M24 · How can the mechanism be checked exactly?
+### M24 · What if the recorder is absent?
 
-The [finite check](../verification/README.md) compares whole density matrices on branches with a specified erasure pattern. Keeping off-diagonal entries tests coherence, while conditioning on one erasure per round leaves the probability of other masks to the rate proof.
+Park mixed outputs until ordinary losses supply clean refills there. Compare surviving mixed wires with newly mixed ones in the [reserve recurrence](../science/rates.md). Keeping slightly less than half the array active controls overflow throughout storage.
 
-Uses M02, M21–M23 · Wilde §9.5
+Uses M11, M20, M23 · Wilde §24.7.1
 
-### M25 · How can the same code work for many rounds?
+### M25 · How much does waiting until readout cost?
 
-Bound a failed projection by counting possible nonzero witnesses on the lost sites. Combine averaging over codes with a tail bound on mask size. A [fixed code](../science/construction.md) then has exponentially small failure per round, sufficient for subexponentially many rounds.
+Choose the fraction of the array that can use measurements and a final message. Give the rest to the reserve scheme. Match this [allocation](../science/rates.md) to the [three ceilings](../science/converse.md) to explain why one final bit per logical qubit suffices at full rate when measurements are plentiful.
 
-Uses M19, M24 · Wilde §§14.1–14.3, 24.6
+Uses M15, M17–M18, M22–M24 · Wilde §§11.7, 24.1
 
-### M26 · What if no message can be sent?
+### M26 · Why does a fixed duration change the schedule?
 
-Swap mixed outputs into a reserve and supply clean zeros from it. Losses among those mixed sites replenish the reserve. The [unrecorded construction](../science/construction.md) pays for every occupied site even when it is idle.
+The last loss needs decoding alone. The [finite-duration test](../science/finite.md) tracks how much measurement uncertainty can reach each cut. The [matching schedule](../science/schedule.md) concentrates possible flips on a subset, allowing a later loss to reduce the number of distinctions to report.
 
-Uses M11, M20 · Wilde §24.7.1
+Uses M17, M22, M24–M25 · Wilde §§11.7–11.9
 
-### M27 · How much reserve is enough?
+### M27 · What makes an early label useful?
 
-Surviving mixed sites accumulate alongside newly mixed sites. The [reserve recurrence](../science/rates.md) contracts deviations from its mean trajectory. Keeping slightly less than half the array active makes overflow unlikely throughout storage.
+Remove measurements and the final message. In the [24-site example](bridge.md#when-the-label-arrives-before-encoding), each active loss needs two fresh inputs for the next encoding. Show why placing at least half the losses in the reserve covers this demand with vacancy refills.
 
-Uses M25–M26 · Wilde §14.1 for concentration intuition
+Uses M11, M20, M24 · Wilde §§4.3, 24.6
 
-### M28 · Why does the duration change the answer?
+### M28 · How many placements must a controller distinguish?
 
-The last loss needs decoding alone. Counting only the preceding reuse intervals gives the [fixed-duration rate without a message](../science/rates.md). It recovers the ordinary capacity at one round and tends to half that value for long storage. With both budgets available, the [fixed-duration bound](../science/finite.md) tracks how much uncertainty could have accumulated by each loss. The [matching schedule](../science/schedule.md) places possible flips on a subset so that later losses reduce the dimension to be reported.
+Fix a typical mask before sampling placements. Count the placements with the required loss split, then check the code ranks. The [construction](../science/preview.md) covers typical masks with a fixed list of labels. At high storage rates it directs more than half the losses to the reserve.
 
-Uses M09, M17, M27 · Wilde §24.7.1
+Uses M19, M23, M27 · Wilde §§9.5, 24.7.1
 
-### M29 · How should one divide the array?
+### M29 · How can one bound a protocol with no named reserve?
 
-Assign a fraction of sites to the recorded block and the rest to the reserve scheme. The [allocation](../science/rates.md) must satisfy both the measurement cap and final message cap. Strict slack keeps budget violations rare, and every failure contributes to the error.
+Compare two possible masks under one label. Their common survivors must carry enough conditional entropy. Combine this constraint with the change in entropy of past losses over many rounds. The [preview converse](../science/preview.md) converts both bounds into a minimum number of label bits.
 
-Uses M15, M17, M23, M25, M27 · Wilde §§9.5, 24.1
+Uses M06–M08, M11, M28 · Wilde §§11.7–11.9
 
-### M30 · When is waiting until readout enough?
+### M30 · What must an optimal preview reveal?
 
-Match the [three ceilings](../science/converse.md) to the [two constructions](../science/rates.md). At full rate a history growing with storage time reduces to one final bit per logical qubit. This conclusion assumes prompt location flags, ideal operations and a reliable recorder. Delaying the location flags would change the [task](../science/model.md).
+At loss probability $`1/4`$, compare the [delayed message](../science/rates.md) sent once with the [preview](../science/preview.md) charged each round. To store half a qubit per site at minimum preview rate, the controller can identify a quarter of the sites with elevated loss probability. Explain why the equality result controls averages per site while leaving room for correlations across the array.
 
-Uses M15, M17–M18, M23–M29 · Wilde §§24.1, 24.7.1
+Uses M25–M29 · Wilde §§9.5, 11.7–11.9, 24.7.1

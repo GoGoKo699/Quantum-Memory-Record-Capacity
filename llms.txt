@@ -1,8 +1,14 @@
-# Quantum memory with a delayed measurement record
+# Quantum memory with delayed records or advance warning
 
 > Independent, immediately flagged erasures supply pure refills. Intervening Z measurements leave projected wires in the array. Their outcomes are withheld from circuit selection. A private recorder sends one bounded message at readout.
 
-## What can be stored?
+## How much advance warning is enough?
+
+- [Preview cost and rigidity](science/preview.md) replaces the measurement and final-message budgets with a forecast of each upcoming mask. The placement label arrives before encoding and the full mask arrives after loss.
+- [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md) proves the three-label result and the bitwise inequality translating conditional entropy bounds to a preview rate. Its single-survivor replay theorem concerns concurrence under a different interface.
+- [Preview calculator](verification/README.md#preview-cost) evaluates the cost and inverts the curve.
+
+## What can be stored with a delayed record?
 
 - [Result and examples](README.md) gives the long-storage capacity and the two-round specialization.
 - [Model](science/model.md) fixes the operational assumptions, full-register fidelity and order of limits.

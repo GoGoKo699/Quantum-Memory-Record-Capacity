@@ -2,7 +2,13 @@
 
 A loss does two things. It removes part of an encoded state and supplies a fresh, pure site. Correcting the loss can still leave a mixed qubit in the surviving array. Every recovery except the last must make room for that qubit.
 
-## Read the argument
+## What if a label arrives before encoding?
+
+The [preview theorem](preview.md) gives a second way to reuse the array. A monitor sends a compressed forecast of each mask, followed by the full mask after loss. Only vacancies supply zeros. There is no measurement or final message. At 25% loss, 0.0737613082… preview bits per site per round suffice to double the storage rate, and the matching converse applies to arbitrary array unitaries.
+
+The [construction](preview.md#how-the-reserve-renews-itself) uses the same reversible decoder as the delayed-record scheme. The [converse](preview.md#two-possible-losses) compares two masks under one label, since the conditional loss bits may be correlated. The [finite label and information bounds](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/11af06bde8a2f28fcf03e9fe5461f40981454e2e/science/preview.md) are proved in Predictive Erasure Memory.
+
+## Read the delayed-record argument
 
 | Question | Where the answer is proved |
 | --- | --- |
