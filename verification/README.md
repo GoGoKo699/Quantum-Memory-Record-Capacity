@@ -57,3 +57,22 @@ Long-storage capacity 7/20
 ```
 
 These are large-width rates. The schedule describes limiting resource fractions. Rounding at finite width needs the strict margins in the proof. The checks test identities and examples. The [analytical bounds and constructions](../science/README.md) establish the capacity claims.
+
+## Preview cost
+
+The [preview calculator](check_preview_curve.py) accepts fractions and decimals. Use the loss probability followed by the target storage rate or by a preview budget in bits per site per round.
+
+```bash
+python3 verification/check_preview_curve.py
+python3 verification/check_preview_curve.py --case 1/4 1/2
+python3 verification/check_preview_curve.py --budget 1/4 0.07376130822286725
+```
+
+The last two commands give
+
+```text
+Minimum preview bits per site per round 0.073761308222867
+Maximum logical qubits per site 0.500000000000000
+```
+
+Without arguments it checks 897,184 scalar vertex cases across both regimes, including the modified coupling at the example point. It also compares the converse with the construction, probes the transition and checks the inverse by bisection. These are floating-point consistency checks. The [storage proof](../science/preview.md) handles arbitrary protocols, and the [eight-site check](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/verification/check_preview_labels.py) tests exact coherent recovery for each pair of erasures.

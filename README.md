@@ -1,10 +1,19 @@
-# Quantum memory with a delayed measurement record
+# Quantum memory with delayed records or advance warning
 
 **How much quantum information can a memory protect if it learns where qubits disappeared immediately, but gets its measurement results only at readout?**
 
-One final bit per logical qubit suffices to recover the full single-round storage rate, even after many rounds of loss. The memory must also be able to measure enough qubits between rounds. With no final message the long-storage capacity falls by half, even with unlimited measurements.
+One final bit per logical qubit suffices to recover the full single-round storage rate, even after many rounds of loss. The memory must also be able to measure enough qubits between rounds. Without advance warning or a final message the long-storage capacity falls by half, even with unlimited measurements.
 
-## The two budgets
+**What if the controller gets a forecast instead?** With no measurements and no final message, [a preview of the next mask](science/preview.md) can recover the same storage rate. At 25% loss, raising storage from $`1/4`$ to $`1/2`$ logical qubit per site costs exactly
+
+```math
+h(1/4)-\tfrac34 h(1/6)-\tfrac14
+=0.0737613082\ldots
+```
+
+bits per site **each round**, where $`h`$ is binary entropy. The preview selects a placement before encoding. The full mask arrives after loss. Our sister project [Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory) proves the [three-label optimum for eight sites](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md#three-labels-on-eight-sites) and the inequality that prices a forecast. This project proves the full [storage curve](science/preview.md#the-storage-curve), including [what optimal previews must reveal](science/preview.md#what-an-optimal-preview-reveals).
+
+## The two budgets without a forecast
 
 Every physical site independently disappears with probability $`0\lt p\lt 1/2`$ per round. Each vacancy gets a fresh zero. Occupied sites cannot be reset or discarded. The controller can reuse measured wires immediately, but only the loss locations guide its circuit choices. A private recorder can send the decoder one message at the end.
 
@@ -36,13 +45,17 @@ C_2=\min\left\{a,\frac{a+\min\{a\beta,(1-p)\lambda\}}{1+p}\right\}.
 
 For three or more rounds, the best schedule can measure more at the beginning and less near readout. The [three-round example](science/finite.md) shows both limits taking effect in the same run.
 
-## How it works
+## Why timing matters
+
+With advance warning, the controller can move residual qubits to sites likely to disappear. At 25% loss and storage rate $`1/2`$, a quarter of the sites can absorb half the losses. The [24-site example](learning/bridge.md#when-the-label-arrives-before-encoding) shows how the refills supply exactly enough zeros for the next encoding.
+
+Without a forecast, the controller must manage the entropy already in the array.
 
 A reversible decoder separates the logical state from one mixed qubit per correctable loss. The memory can park that mixed qubit until a later loss clears it, or measure it and reuse the resulting wire as a zero with an unknown bit flip. The code keeps the uncertainty in bit flips alone. At readout the decoder needs only the flips that still act on the logical qubits.
 
 - [Start with four sites](learning/bridge.md) and follow one measurement bit through the next loss.
 - [Read the proofs](science/README.md) from the entropy bounds to the circuits and rate limits.
-- [Study the prerequisites](learning/README.md) or [compare related work](references/README.md).
+- [Study the prerequisites](learning/README.md) and [30 milestones](learning/milestones.md), or [compare related work](references/README.md).
 
 The [model](science/model.md) assumes ideal operations, prompt loss locations and a reliable private recorder. It counts all trials and all sites, including reserves. It does not predict performance with delayed loss detection, restricted connectivity or noisy replacement operations.
 
@@ -55,9 +68,11 @@ python3 verification/check_recovery.py
 python3 verification/check_subset.py
 python3 verification/check_rates.py
 python3 verification/check_rates.py --case 1/5 1/10 1/10 3
+python3 verification/check_preview_curve.py
+python3 verification/check_preview_curve.py --case 1/4 1/2
 ```
 
-The [verification guide](verification/README.md) explains the exact density matrices, the finite compression example and the rational capacity calculator.
+The [verification guide](verification/README.md) explains the exact density matrices, the finite compression example and both rate calculators.
 
 ## Purpose and contact
 

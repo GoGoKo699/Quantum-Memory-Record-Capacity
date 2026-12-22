@@ -2,6 +2,14 @@
 
 The [model](../science/model.md) separates three kinds of information. Locations of lost qubits arrive immediately. Intermediate measurement outcomes stay private. A single message derived from those outcomes arrives at the end. The [fixed-duration result](../science/finite.md) and [long-storage result](../science/rates.md) price the last two resources separately. Both count every site exposed to loss, including the reserve.
 
+## A forecast before encoding
+
+[Predictive Erasure Memory](https://github.com/GoGoKo699/Predictive-Erasure-Memory/blob/main/science/preview.md) supplies the forecast partition, the eight-site theorem and the bitwise information inequality. Its separate one-survivor model prices a retained record by concurrence. The [reusable array](../science/preview.md) instead needs entanglement fidelity of an entire register and a reversible way to supply the next code's clean inputs.
+
+[Correlated Erasure Capacity](https://github.com/GoGoKo699/Correlated-Erasure-Capacity/blob/80e01317d45c7bb7538228cab5504939a157ad84/science/model.md) uses a coupling of two masks to bound their common survivors for quantum communication. Carrying the entropy of previous losses into that comparison lets us price a forecast over many rounds. The argument also builds on the entropy method behind [quantum Singleton bounds](https://arxiv.org/abs/2202.02184).
+
+[Warsi and Coon](https://arxiv.org/abs/1512.03878) study rate-limited encoder side information for classical messages over a classical-quantum channel. [Pereg](https://arxiv.org/abs/1909.09992) studies encoder information about random-parameter channels with entanglement assistance. Here the encoder has no preshared entanglement and must keep reusing the same exposed sites. The high-rate expression is the binary Hamming rate-distortion law. The entropy argument proves when that classical price suffices for this quantum memory.
+
 ## Closest capacity questions
 
 | Prior work | Connection and scope |

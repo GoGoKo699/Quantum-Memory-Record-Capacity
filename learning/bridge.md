@@ -10,6 +10,7 @@ Mark M. Wilde, [*From Classical to Quantum Shannon Theory*](https://arxiv.org/ab
 
 | Question | Where to look in Wilde | How the project uses it |
 | --- | --- | --- |
+| How does loss affect an entangled pair? | §4.3 | Trace out the missing half and identify the mixed wire left behind. |
 | What remains after a measurement? | [§§5.3–5.4, pp. 198–200](https://arxiv.org/pdf/1106.1445v8#page=198) | Separate the surviving quantum wire from the recorder's classical label. |
 | How do we test storage of unknown states? | [§9.5, p. 280](https://arxiv.org/pdf/1106.1445v8#page=280) and [§24.1, p. 658](https://arxiv.org/pdf/1106.1445v8#page=658) | Keep a reference and test entanglement across the full storage time. |
 | What survives a cut through the protocol? | [§§11.4–11.5, pp. 329–333](https://arxiv.org/pdf/1106.1445v8#page=329) and [§§11.7–11.9, pp. 337–356](https://arxiv.org/pdf/1106.1445v8#page=337) | Compare coherent information with and without the private record. |
@@ -48,3 +49,29 @@ The [exact check](../verification/README.md) follows three losses and tests all 
 **A shorter run changes the allocation.** In the example a later loss can erase a pending flip. In a larger code many distinct strings of pending flips can induce the same correction. The [finite-duration construction](../science/schedule.md) deliberately places them on a subset of sites. Its [rate equation](../science/finite.md) shows how many distinctions survive each round.
 
 **The order of limits matters.** At fixed width a round that erases every site eventually occurs with probability one. The matched long-storage rate takes width $`n`$ and duration $`T`$ to infinity with $`\log T=o(n)`$. Every trial counts. The [references](../references/README.md) distinguish the textbook ingredients from the project's repeated-storage result and its assumptions.
+
+## When the label arrives before encoding
+
+Now remove the measurements and the final message. Give the controller a label for the upcoming loss pattern, then reveal the whole pattern immediately after the loss. A label can identify a placement even if it leaves many possible patterns.
+
+Consider 24 sites with exactly six losses. Suppose a label identifies three groups of six active sites, each about to lose one site, and a six-site reserve about to lose three. The controller can move any six residual wires into the reserve by swaps. Each active group uses four logical qubits and two zeros for a six-site code. As in the four-site example, the code superposes a word and its complement. For four data bits the word consists of those bits, their parity and a final zero.
+
+Within each basis word, even parity fixes the missing bit. The last bit of the reconstructed word says whether to undo the complement. The [survivor decoder](../science/construction.md) can thus output the four logical qubits and a wire holding the missing basis label. This wire forms a Bell pair with the erased wire, independent of the data. Tracing out the loss leaves one maximally mixed qubit.
+
+| After recovery | Wires |
+| --- | ---: |
+| Restored logical qubits | 12 |
+| New mixed outputs | 3 |
+| Surviving reserve wires | 3 |
+| Zeros from vacancies | 6 |
+
+There are exactly enough zeros to repeat the encoding. The six unrestricted wires can move to whichever reserve the next label selects. The controller learns the precise loss positions only when decoding.
+
+This count illustrates one favorable pattern. The [preview theorem](../science/preview.md) handles independent losses with probability $`1/4`$ by using large blocks with slack. At storage rate $`1/2`$, the limiting loss probabilities are $`1/6`$ on the active three quarters and $`1/2`$ on the reserve quarter. At the optimum, the label costs the reduction in uncertainty per site, with $`h`$ denoting binary entropy.
+
+```math
+h(1/4)-\tfrac34 h(1/6)-\tfrac14
+\approx 0.0737613.
+```
+
+The proof uses the conditional entropy inequalities in Wilde to compare two possible loss patterns under the same encoding. Tracking the entropy left by earlier losses makes this comparison strong enough to price the label even for a protocol with no explicit reserve.
