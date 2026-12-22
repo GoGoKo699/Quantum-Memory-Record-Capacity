@@ -22,7 +22,7 @@ J &\le an,\\
 \end{aligned}
 ```
 
-We also give a tighter finite message bound below. All entropies include every trial. If the entanglement infidelity is $`\epsilon`$ and $`k\ge 1`$, then
+We also give a tighter finite message bound below. The [exact fixed-duration theorem](finite.md) goes further by coupling the two histories. All entropies include every trial. If the entanglement infidelity is $`\epsilon`$ and $`k\ge 1`$, then
 
 ```math
 J\ge k-h_2(\epsilon)-\epsilon\log_2(4^k-1),

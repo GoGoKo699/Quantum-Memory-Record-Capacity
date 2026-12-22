@@ -99,7 +99,7 @@ For an efficient randomized choice one can sample the orthogonal pair once in ex
 
 The [verification script](../verification/check_recovery.py) takes $`U=V=\langle1111\rangle`$, logical columns $`0011,0101`$ and completing column $`0001`$. It starts with halves of two Bell pairs and traces out one known site in each of three rounds. It compares the full corrected density matrix, including off-diagonal terms, using rational arithmetic.
 
-The script exercises the full reuse circuit three times, then inverts the last encoding. In that last inversion the final measurement bit goes only to an auxiliary wire. Dropping this redundant measurement and re-encoding gives the stopping rule above. The two final branches have identical logical corrections and merge into one.
+The script tests both stopping rules directly. One test runs the full reuse circuit three times, then inverts the last encoding. In that last inversion the final measurement bit goes only to an auxiliary wire. Dropping this redundant measurement and re-encoding gives the stopping rule above. The two branches differing only in their last outcome have identical logical corrections and merge into one.
 
 | Check | Three reuse steps | Stop after the third loss |
 | --- | ---: | ---: |
